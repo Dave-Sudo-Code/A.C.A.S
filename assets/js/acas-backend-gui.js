@@ -6,6 +6,9 @@ const settingsHeaderElem = document.querySelector('#settings-header');
 const settingsNavbarContainerElem = document.querySelector('#settings-navbar-container');
 const settingsNavbarElem = document.querySelector('#settings-navbar');
 const settingsPanelsElem = document.querySelector('#settings-panels');
+const settingsSearchInput = document.querySelector('#settings-search-input');
+const settingsSearchClear = document.querySelector('#settings-search-clear');
+const settingsSearchEmpty = document.querySelector('#settings-search-empty');
 
 const settingsNavbarSubtitleElem = document.querySelector('#settings-navbar-subtitle');
 
@@ -60,6 +63,49 @@ const advancedEloEnableInput = document.querySelector('input[data-key="enableAdv
 const advancedEloInputs = [...document.querySelectorAll('#elo-floaty .setting-panel input')];
 const normalEloInput = document.querySelector('input[data-key="engineElo"]');
 const chessEngineInput = document.querySelector('input[data-key="chessEngine"]');
+
+function applySettingsSearch() {
+    if(!settingsPanelsElem) return;
+
+    const query = settingsSearchInput?.value?.toLowerCase().trim() || '';
+    const panels = [...settingsPanelsElem.querySelectorAll('.setting-panel')];
+    let visiblePanels = 0;
+
+    panels.forEach(panel => {
+        const panelTitle = panel.querySelector('.setting-panel-title')?.innerText?.toLowerCase() || '';
+        const panelMatches = !query || panelTitle.includes(query);
+
+        const searchableItems = [
+            ...panel.querySelectorAll('.custom-input'),
+            ...panel.querySelectorAll('.tos-reminder-setting-panel-item')
+        ];
+
+        let visibleItems = 0;
+
+        searchableItems.forEach(item => {
+            const text = item.innerText?.toLowerCase() || '';
+            const matches = panelMatches || !query || text.includes(query);
+            item.classList.toggle('setting-search-hidden', !matches);
+            if(matches) visibleItems += 1;
+        });
+
+        const shouldShowPanel = panelMatches || !query || visibleItems > 0;
+        panel.classList.toggle('setting-search-hidden', !shouldShowPanel);
+        if(shouldShowPanel) visiblePanels += 1;
+    });
+
+    if(settingsSearchEmpty) {
+        const shouldShowEmpty = Boolean(query) && visiblePanels === 0;
+        settingsSearchEmpty.classList.toggle('hidden', !shouldShowEmpty);
+    }
+}
+
+function clearSettingsSearch() {
+    if(settingsSearchInput) {
+        settingsSearchInput.value = '';
+    }
+    applySettingsSearch();
+}
 
 [...floatyButtons].forEach(btn => {
     const floatyDialog = btn?.parentElement?.querySelector('dialog');
@@ -849,6 +895,22 @@ function initGUI() {
     importSettingsBtn.onclick = importSettings;
     exportSettingsBtn.onclick = exportSettings;
     resetSettingsBtn.onclick = resetSettings;
+
+    if(settingsSearchInput) {
+        settingsSearchInput.addEventListener('input', applySettingsSearch);
+        settingsSearchInput.addEventListener('keydown', (event) => {
+            if(event.key === 'Escape') {
+                clearSettingsSearch();
+                settingsSearchInput.blur();
+            }
+        });
+    }
+
+    if(settingsSearchClear) {
+        settingsSearchClear.addEventListener('click', clearSettingsSearch);
+    }
+
+    applySettingsSearch();
 
     [...document.querySelectorAll('input[data-key]')]
         .forEach(elem => {
