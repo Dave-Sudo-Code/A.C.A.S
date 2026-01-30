@@ -780,6 +780,47 @@ cg-container {
 #settings-control-panel>*:not(:last-child) {
 	margin-right: 5px;
 }
+#settings-search-container {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex-wrap: wrap;
+}
+#settings-search-input {
+	height: 36px;
+	min-width: 220px;
+	padding: 0 12px;
+	border-radius: 6px;
+	border: 2px solid rgb(255 255 255 / 15%);
+	background-color: rgb(255 255 255 / 8%);
+	color: white;
+	font-size: 14px;
+	outline: none;
+}
+#settings-search-input::placeholder {
+	color: rgb(255 255 255 / 40%);
+}
+#settings-search-input:focus {
+	border-color: rgb(255 255 255 / 35%);
+	background-color: rgb(255 255 255 / 12%);
+}
+#settings-search-clear {
+	width: 32px;
+	height: 32px;
+	border-radius: 6px;
+	font-size: 16px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.setting-search-hidden {
+	display: none !important;
+}
+#settings-search-empty {
+	color: rgb(255 255 255 / 60%);
+	font-size: 14px;
+	margin: 8px 0 0 0;
+}
 .control-panel-btn {
 	width: 40px;
 	height: 40px;

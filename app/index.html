@@ -225,6 +225,10 @@
 					<div id="export-settings-btn" class="control-panel-btn no-select acas-fancy-button" title="Export Settings">💾</div>
 					<div id="reset-settings-btn" class="control-panel-btn no-select acas-fancy-button" title="Reset Settings">🗑️</div>
 				</div>
+				<div id="settings-search-container">
+					<input id="settings-search-input" type="text" placeholder="Search settings..." aria-label="Search settings">
+					<button id="settings-search-clear" class="acas-fancy-button" title="Clear search" aria-label="Clear search">✖</button>
+				</div>
 			</div>
 			<div id="userscript-info-small"></div>
 			<div id="setting-container">
@@ -242,6 +246,7 @@
 						</div>
 					</div></div>
 					<div id="settings-navbar-subtitle">Settings affect every instance</div>
+					<div id="settings-search-empty" class="hidden">No settings found. Try a different keyword.</div>
 					<div id="settings-panels">
 						<div class="setting-panel">
 							<div class="setting-panel-title"><span class="engine-panel-title">Engine</span> ⚙️</div>
